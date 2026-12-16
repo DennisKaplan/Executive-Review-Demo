@@ -1,0 +1,351 @@
+{
+  "version": "0.6",
+  "kind": "app",
+  "generatedAt": "2026-12-16T14:58:52.407Z",
+  "item": {
+    "title": "Executive Review Dashboard",
+    "subtitle": "Shopping center acquisition review"
+  },
+  "map": {
+    "type": "webscene",
+    "path": "./scene.json"
+  },
+  "app": {
+    "template": "nova-app",
+    "preset": "dashboard",
+    "showHeader": true,
+    "theme": {
+      "mode": "dark"
+    },
+    "layout": {
+      "left": {
+        "hidden": false,
+        "width": "330px",
+        "title": "Scene tools",
+        "collapsed": false,
+        "blocks": [
+          {
+            "type": "customMount",
+            "id": "selected-center",
+            "title": "Selected shopping center"
+          }
+        ]
+      },
+      "right": {
+        "hidden": false,
+        "width": "360px",
+        "title": "Portfolio pulse",
+        "collapsed": false,
+        "blocks": [
+          {
+            "type": "kpi",
+            "id": "average-gla",
+            "title": "Average GLA · current view",
+            "source": {
+              "layerId": "18c7da9c0a7-layer-88",
+              "scope": "view"
+            },
+            "statistic": "avg",
+            "field": "Gross_GLA",
+            "unit": "sq ft",
+            "autoPoll": false
+          },
+          {
+            "type": "kpi",
+            "id": "average-lease-revenue",
+            "title": "Average lease revenue · current view",
+            "source": {
+              "layerId": "18c7da9c0a7-layer-88",
+              "scope": "view"
+            },
+            "statistic": "avg",
+            "field": "LeaseRevenue",
+            "unit": "USD",
+            "autoPoll": false
+          },
+          {
+            "type": "kpi",
+            "id": "average-tenant-count",
+            "title": "Average tenant mix · current view",
+            "source": {
+              "layerId": "18c7da9c0a7-layer-88",
+              "scope": "view"
+            },
+            "statistic": "avg",
+            "field": "TenantCountCY5",
+            "unit": "tenants",
+            "autoPoll": false
+          },
+          {
+            "type": "chart",
+            "id": "lease-revenue",
+            "title": "Lease-category revenue mix",
+            "source": {
+              "layerId": "18c7da9c0a7-layer-88",
+              "scope": "view"
+            },
+            "fields": [
+              {
+                "name": "Athletic_6",
+                "label": "Athletic"
+              },
+              {
+                "name": "Beauty__Personal_Services7",
+                "label": "Beauty & personal services"
+              },
+              {
+                "name": "Bookstores8",
+                "label": "Bookstores"
+              },
+              {
+                "name": "Childrens_Apparel9",
+                "label": "Children's apparel"
+              },
+              {
+                "name": "Family_Apparel10",
+                "label": "Family apparel"
+              },
+              {
+                "name": "Fashion_AccessApparel11",
+                "label": "Fashion accessories"
+              },
+              {
+                "name": "Fine_Jewelry12",
+                "label": "Fine jewelry"
+              },
+              {
+                "name": "Home_Entertainment13",
+                "label": "Home entertainment"
+              },
+              {
+                "name": "Furniture14",
+                "label": "Furniture"
+              },
+              {
+                "name": "Mens_Apparel15",
+                "label": "Men's apparel"
+              },
+              {
+                "name": "Restaurants16",
+                "label": "Restaurants"
+              },
+              {
+                "name": "Teen_Apparel17",
+                "label": "Teen apparel"
+              },
+              {
+                "name": "Toys18",
+                "label": "Toys"
+              },
+              {
+                "name": "Wireless_ServiceAccess19",
+                "label": "Wireless services"
+              },
+              {
+                "name": "Womens_Apparel20",
+                "label": "Women's apparel"
+              },
+              {
+                "name": "Womens_Shoes21",
+                "label": "Women's shoes"
+              }
+            ],
+            "statistic": "sum",
+            "shape": "bar",
+            "limit": 12,
+            "autoPoll": false
+          }
+        ]
+      },
+      "footer": {
+        "hidden": false,
+        "height": "260px",
+        "title": "Shopping-center records",
+        "collapsed": false,
+        "blocks": [
+          {
+            "type": "table",
+            "id": "center-table",
+            "title": "Centers in current view",
+            "source": {
+              "layerId": "18c7da9c0a7-layer-88",
+              "scope": "view"
+            },
+            "fields": [
+              {
+                "name": "Site_Name",
+                "label": "Shopping center"
+              },
+              {
+                "name": "City",
+                "label": "City"
+              },
+              {
+                "name": "State",
+                "label": "State"
+              },
+              {
+                "name": "LeaseRevenue",
+                "label": "Lease revenue"
+              },
+              {
+                "name": "Gross_GLA",
+                "label": "Gross leasable area"
+              },
+              {
+                "name": "TenantCountCY5",
+                "label": "Tenant count"
+              },
+              {
+                "name": "OccRate_CY3",
+                "label": "Occupancy rate"
+              }
+            ],
+            "orderBy": "LeaseRevenue DESC",
+            "limit": 8,
+            "autoPoll": false
+          },
+          {
+            "type": "customMount",
+            "id": "scene-slides-footer",
+            "title": "Slow scene tour"
+          }
+        ]
+      }
+    },
+    "layoutMode": "docked",
+    "widgets": [
+      {
+        "id": "legend",
+        "type": "legend",
+        "slot": "bottom-left",
+        "title": "Legend",
+        "config": {}
+      },
+      {
+        "id": "layers",
+        "type": "layerList",
+        "slot": "top-right",
+        "title": "Layers",
+        "config": {}
+      },
+      {
+        "id": "search",
+        "type": "search",
+        "slot": "top-right",
+        "title": "Find a place",
+        "config": {}
+      },
+      {
+        "id": "home",
+        "type": "home",
+        "slot": "top-right",
+        "title": "Home",
+        "config": {}
+      },
+      {
+        "id": "default-basemap-gallery",
+        "type": "basemapGallery",
+        "slot": "top-right",
+        "config": {}
+      }
+    ],
+    "interactions": [],
+    "behaviors": [
+      {
+        "id": "selected-center",
+        "label": "Shopping center details",
+        "bundlePath": "./src/behaviors/selected-center.js",
+        "sourceSha256": "d989d8881f6c8103ab88bf2a9c424865d6142b777e586abebf0bfdf3244a58ef",
+        "modulePaths": [
+          "esri/core/reactiveUtils"
+        ],
+        "config": {
+          "layerId": "18c7da9c0a7-layer-88"
+        },
+        "mounts": [
+          "selected-center"
+        ],
+        "ownedLayerIds": [],
+        "interactions": [
+          {
+            "id": "shopping-center-click",
+            "trigger": {
+              "type": "feature-click",
+              "layerId": "18c7da9c0a7-layer-88"
+            },
+            "actionId": "show-shopping-center-details"
+          }
+        ],
+        "installedAt": "2026-12-16T19:02:54.465Z"
+      },
+      {
+        "id": "slow-scene-tour",
+        "label": "Slow scene tour",
+        "bundlePath": "./src/behaviors/slow-scene-tour.js",
+        "sourceSha256": "1fe842fb6b5d58bbcfa998454305c1a080962d9b3dc72b46872f5fdcdca2ee2e",
+        "modulePaths": [],
+        "config": {
+          "holdMs": 9000,
+          "transitionMs": 2200,
+          "centerLayerId": "18c7da9c0a7-layer-88"
+        },
+        "mounts": [
+          "scene-slides-footer",
+          "selected-center"
+        ],
+        "ownedLayerIds": [],
+        "interactions": [],
+        "installedAt": "2026-12-16T19:10:17.431Z"
+      }
+    ]
+  },
+  "nova": {
+    "basename": "246e4248-90b5-41e9-ac78-168834a88abe",
+    "presentationMode": "app",
+    "appStylesheet": "src/styles/app.css",
+    "runtime": {
+      "build": "54696dde23086873ce032cf4ddafddcfbf0d2726c4496ebbd8214880b028b812",
+      "revision": 78,
+      "sdkVersion": "5.2.4",
+      "files": {
+        "index.html": "66670edd3f6c11500a176a536060e065d413b9626fce4b511a108f16423afb6e",
+        "runtime/runtime.js": "6aa387366d766d1bf01007018886ebaca9cec33442765b0246e1274e66d401cb",
+        "runtime/theme.js": "021d393948b25b63f69f7fe2c0f66c373a76161b68bad02af28ceae7f4349ab9",
+        "runtime/shell.css": "fb942d4607c96a26c7e318306758af121da978ce396173a087feea78a4502faf",
+        "runtime/locale.js": "46349672319be1ac5d5dad8acc10db2b7f4798319ecdf314332aec6fa00bd3f2",
+        "runtime/auth.js": "3fddbbcca59a5f56d6f869ad1f8c7511e406c5eaf96c20002edf15eefc4a5132",
+        "nova-app.d.ts": "172932700bee5a6f7966a707ec20d4dbf8906148682a653c84d8e078ff74a85e",
+        "nova-design.schema.json": "f820be52151257339a8207a138aa4f301e21febfc2e04711e0d0dfecf8c1918f"
+      }
+    },
+    "sources": {
+      "design/DESIGN.md": "f6b646f4d727b8652bc785b4255c4710ea4550d5d040a6d43057860258fb0c79",
+      "design/manifest.json": "7ed638cb66d31d9403a1af764e02342c9e1defcaccdeb54d6df412f8ed42d186",
+      "design/tokens.json": "9d512609b1f355b4ce7576b067210fb9eab7b012db6a91f5e7122f28c2e86c21",
+      "src/behaviors/selected-center.js": "4e190604a705d508bcbeeadaf372ffbc01faf3c25f7ee741814e235660ef4f1c",
+      "src/behaviors/slow-scene-tour.js": "6d3a8c6007289622bbfefdb041324bf8399ac611bb989a4cd68ea50758cacd4a",
+      "src/styles/app.css": "0718ecfedd8d8ed6d258557f5d9b8b6725f963ff40776625371a9758be703b40"
+    },
+    "ownedGraphicsLayerIds": [],
+    "origin": {
+      "portalUrl": "https://esri-cgs.maps.arcgis.com",
+      "mapId": "output-438a2144-d8d6-48fc-8864-c8cde0f753bd",
+      "mapName": "New Conversation",
+      "viewMode": "3d",
+      "capturedAt": "2026-12-16T15:01:31.498Z",
+      "sourceItem": {
+        "itemId": "a0a33d61139548059ce31beeed547ec8",
+        "portalUrl": "https://esri-cgs.maps.arcgis.com"
+      }
+    },
+    "sourceSelection": {
+      "mode": "all"
+    },
+    "unsupportedLayers": [],
+    "degradedFeatures": [],
+    "notes": [
+      "Opened from portal item a0a33d61139548059ce31beeed547ec8 at https://esri-cgs.maps.arcgis.com/sharing/rest."
+    ]
+  }
+}

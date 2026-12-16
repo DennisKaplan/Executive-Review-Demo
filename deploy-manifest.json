@@ -1,0 +1,27 @@
+{
+  "kind": "arcgis-nova-deployable-app",
+  "version": "0.2",
+  "tier": "ai-generated-custom-app",
+  "generatedAt": "2026-12-16T19:10:27.177Z",
+  "title": "Executive Review Dashboard",
+  "authMode": "public",
+  "entry": "index.html",
+  "sourceAppPath": "outputs/apps/2026-12-16T14-58-52-246e4248-90b5-41e9-ac78-168834a88abe/index.html",
+  "files": {
+    "app": "app.json",
+    "map": "scene.json",
+    "runtime": "runtime/runtime.js",
+    "auth": "runtime/auth.js"
+  },
+  "sourceWorkspace": true,
+  "runtime": {
+    "build": "54696dde23086873ce032cf4ddafddcfbf0d2726c4496ebbd8214880b028b812",
+    "sdkVersion": "5.2.4"
+  },
+  "sourceDigest": "e3cc8cedde9057abc1eb6e86072a741f3a5294534c4391c69809a1d1e3906c04",
+  "baselineCheck": {
+    "version": "1",
+    "status": "passed",
+    "warningCodes": []
+  }
+}

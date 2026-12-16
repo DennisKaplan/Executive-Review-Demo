@@ -1,0 +1,372 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "light": {
+      "type": "object",
+      "properties": {
+        "background": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "surface": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "surfaceRaised": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "foreground": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "foregroundMuted": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "border": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "accent": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "accentHover": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "accentActive": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "accentLabel": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "success": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "warning": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "danger": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "info": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "chrome": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "chromeText": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "chromeAccent": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "dark": {
+      "type": "object",
+      "properties": {
+        "background": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "surface": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "surfaceRaised": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "foreground": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "foregroundMuted": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "border": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "accent": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "accentHover": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "accentActive": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "accentLabel": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "success": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "warning": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "danger": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "info": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "chrome": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "chromeText": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "chromeAccent": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "typography": {
+      "type": "object",
+      "properties": {
+        "fontFamily": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[a-zA-Z0-9 ,\"'-]+$"
+        },
+        "displayFamily": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[a-zA-Z0-9 ,\"'-]+$"
+        },
+        "bodySize": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 24
+        },
+        "headingSize": {
+          "type": "integer",
+          "minimum": 12,
+          "maximum": 32
+        },
+        "titleSize": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 48
+        },
+        "lineHeight": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "titleWeight": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 900
+        },
+        "titleLineHeight": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "titleLetterSpacing": {
+          "type": "number",
+          "minimum": -0.1,
+          "maximum": 0.3
+        }
+      },
+      "additionalProperties": false
+    },
+    "spacing": {
+      "type": "object",
+      "properties": {
+        "gap": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 32
+        },
+        "padding": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 48
+        }
+      },
+      "additionalProperties": false
+    },
+    "radius": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 24
+    },
+    "overlay": {
+      "type": "object",
+      "properties": {
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "blur": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 32
+        }
+      },
+      "additionalProperties": false
+    },
+    "chart": {
+      "type": "object",
+      "properties": {
+        "light": {
+          "minItems": 1,
+          "maxItems": 8,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^#[a-fA-F0-9]{6}$"
+          }
+        },
+        "dark": {
+          "minItems": 1,
+          "maxItems": 8,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^#[a-fA-F0-9]{6}$"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "style": {
+      "type": "object",
+      "properties": {
+        "density": {
+          "type": "string",
+          "enum": [
+            "compact",
+            "balanced",
+            "editorial"
+          ]
+        },
+        "corners": {
+          "type": "string",
+          "enum": [
+            "role",
+            "crisp",
+            "soft",
+            "rounded"
+          ]
+        },
+        "elevation": {
+          "type": "string",
+          "enum": [
+            "lines",
+            "soft",
+            "glass"
+          ]
+        },
+        "motion": {
+          "type": "string",
+          "enum": [
+            "still",
+            "subtle",
+            "expressive"
+          ]
+        },
+        "panels": {
+          "type": "string",
+          "enum": [
+            "card",
+            "rail"
+          ]
+        },
+        "edges": {
+          "type": "string",
+          "enum": [
+            "hairline",
+            "bold",
+            "none"
+          ]
+        },
+        "depth": {
+          "type": "string",
+          "enum": [
+            "flat",
+            "soft"
+          ]
+        },
+        "titles": {
+          "type": "string",
+          "enum": [
+            "plain",
+            "caps"
+          ]
+        },
+        "figures": {
+          "type": "string",
+          "enum": [
+            "plain",
+            "display",
+            "mono"
+          ]
+        },
+        "figureTone": {
+          "type": "string",
+          "enum": [
+            "text",
+            "accent"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "basemap": {
+      "type": "object",
+      "properties": {
+        "light": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]{1,60}$"
+        },
+        "dark": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]{1,60}$"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "title": "ArcGIS Experience Builder AI app design tokens",
+  "description": "The values of an App's look, in design/tokens.json. Every group and value is optional; Calcite supplies the rest."
+}

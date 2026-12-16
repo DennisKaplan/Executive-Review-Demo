@@ -1,0 +1,10 @@
+{
+  "name": "Survey",
+  "origin": {
+    "id": "survey",
+    "source": {
+      "kind": "built-in"
+    },
+    "sourceSha256": "18fa3c84d942834497017325f19766580bbca71f03ddfc98474722bcc1020f1e"
+  }
+}

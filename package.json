@@ -1,0 +1,6 @@
+{
+  "name": "executive-review-dashboard",
+  "private": true,
+  "type": "module",
+  "description": "An app created with ArcGIS Experience Builder AI. The browser runs the files as they are; there is no build step and no npm install."
+}

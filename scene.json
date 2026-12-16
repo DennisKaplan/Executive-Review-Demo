@@ -1,0 +1,2981 @@
+{
+  "operationalLayers": [
+    {
+      "id": "18c87b69775-layer-96",
+      "showLegend": false,
+      "title": "World Imagery",
+      "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "visibility": false,
+      "itemId": "10df2279f9684e4a9f6a7f08febac2a9",
+      "layerType": "ArcGISTiledMapServiceLayer",
+      "minScale": 13000
+    },
+    {
+      "id": "18c7e90c137-layer-105",
+      "showLegend": false,
+      "title": "OpenStreetMap 3D Buildings",
+      "url": "https://basemaps3d.arcgis.com/arcgis/rest/services/OpenStreetMap3D_Buildings_v1/SceneServer/layers/0",
+      "visibility": true,
+      "itemId": "ca0470dbbddb4db28bad74ed39949e25",
+      "layerType": "ArcGISSceneServiceLayer",
+      "layerDefinition": {
+        "definitionExpression": null,
+        "elevationInfo": {
+          "mode": "relativeToGround"
+        },
+        "drawingInfo": {
+          "labelingInfo": [
+            {
+              "labelExpression": "[name]",
+              "labelExpressionInfo": {
+                "expression": "$feature.name"
+              },
+              "labelPlacement": "esriServerPointLabelPlacementAboveCenter",
+              "maxScale": 0,
+              "minScale": 250000,
+              "symbol": {
+                "type": "LabelSymbol3D",
+                "symbolLayers": [
+                  {
+                    "type": "Text",
+                    "font": {
+                      "family": "Avenir Next",
+                      "weight": "bold"
+                    },
+                    "halo": {
+                      "color": [
+                        255,
+                        255,
+                        255
+                      ],
+                      "size": 1.5
+                    },
+                    "material": {
+                      "color": [
+                        26,
+                        26,
+                        26
+                      ]
+                    },
+                    "size": 12,
+                    "occludedVisibility": {
+                      "mode": "adaptive"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "renderer": {
+            "authoringInfo": {},
+            "type": "simple",
+            "symbol": {
+              "type": "MeshSymbol3D",
+              "symbolLayers": [
+                {
+                  "type": "Fill",
+                  "material": {
+                    "color": [
+                      255,
+                      255,
+                      255
+                    ],
+                    "transparency": 27,
+                    "colorMixMode": "tint"
+                  },
+                  "edges": {
+                    "type": "solid",
+                    "color": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "transparency": 35,
+                    "size": 1
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "showLabels": true,
+      "popupInfo": {
+        "popupElements": [
+          {
+            "type": "fields"
+          }
+        ],
+        "expressionInfos": [
+          {
+            "name": "osm_name",
+            "title": "Name",
+            "expression": "decode($feature.OSMType,3,'', $feature['name'] )",
+            "returnType": "string"
+          },
+          {
+            "name": "osm_building",
+            "title": "Building",
+            "expression": "decode($feature.OSMType,3,'', $feature['building'] )",
+            "returnType": "string"
+          },
+          {
+            "name": "osm_height",
+            "title": "Height",
+            "expression": "decode($feature.OSMType, 3, '', Text($feature['height'], '#,##0.###'))",
+            "returnType": "string"
+          },
+          {
+            "name": "osm_building_levels",
+            "title": "Levels",
+            "expression": "decode($feature.OSMType, 3, '', Text($feature['building_levels'], '#,##0.###'))",
+            "returnType": "string"
+          },
+          {
+            "name": "feature_url",
+            "title": "feature_url",
+            "expression": "decode($feature.OSMType,0,'way/' + $feature['OSMID'],1,'relation/' + $feature['OSMID'],2,'MS','?')",
+            "returnType": "string"
+          },
+          {
+            "name": "aggregated_message",
+            "title": "aggregated_message",
+            "expression": "decode($feature.OSMType,3,'Aggregated buildings at a low level of detail.','')",
+            "returnType": "string"
+          },
+          {
+            "name": "view_this_feature",
+            "title": "view_this_feature",
+            "expression": "decode($feature.OSMType,2,'',3,'','View this feature')",
+            "returnType": "string"
+          },
+          {
+            "name": "edit_this_feature",
+            "title": "edit_this_feature",
+            "expression": "decode($feature.OSMType,2,'',3,'','Edit this feature')",
+            "returnType": "string"
+          },
+          {
+            "name": "in_osm",
+            "title": "in_osm",
+            "expression": "decode($feature.OSMType,2,'',3,'','in OpenStreetMap')",
+            "returnType": "string"
+          },
+          {
+            "name": "copyright_msg",
+            "title": "copyright_msg",
+            "expression": "decode($feature.OSMType,2,'by Microsoft and Esri Community Maps contributors','© OpenStreetMap contributors')",
+            "returnType": "string"
+          }
+        ],
+        "fieldInfos": [
+          {
+            "fieldName": "ObjectID",
+            "isEditable": true,
+            "label": "ObjectID",
+            "visible": false
+          },
+          {
+            "fieldName": "OSMID",
+            "isEditable": true,
+            "label": "OSMID",
+            "visible": false
+          },
+          {
+            "fieldName": "OSMType",
+            "isEditable": true,
+            "label": "OSMType",
+            "visible": false
+          },
+          {
+            "fieldName": "name",
+            "isEditable": true,
+            "label": "name",
+            "visible": false
+          },
+          {
+            "fieldName": "building",
+            "isEditable": true,
+            "label": "building",
+            "visible": false
+          },
+          {
+            "fieldName": "height",
+            "isEditable": true,
+            "label": "height",
+            "visible": false
+          },
+          {
+            "fieldName": "building_levels",
+            "isEditable": true,
+            "label": "building_levels",
+            "visible": false
+          },
+          {
+            "fieldName": "expression/osm_name",
+            "isEditable": false,
+            "label": "Name",
+            "visible": true
+          },
+          {
+            "fieldName": "expression/osm_building",
+            "isEditable": false,
+            "label": "Building",
+            "visible": true
+          },
+          {
+            "fieldName": "expression/osm_height",
+            "isEditable": false,
+            "label": "Height",
+            "visible": true
+          },
+          {
+            "fieldName": "expression/osm_building_levels",
+            "isEditable": false,
+            "label": "Levels",
+            "visible": true
+          },
+          {
+            "fieldName": "expression/feature_url",
+            "isEditable": true,
+            "visible": false
+          },
+          {
+            "fieldName": "expression/aggregated_message",
+            "isEditable": true,
+            "visible": false
+          },
+          {
+            "fieldName": "expression/view_this_feature",
+            "isEditable": true,
+            "visible": false
+          },
+          {
+            "fieldName": "expression/edit_this_feature",
+            "isEditable": true,
+            "visible": false
+          },
+          {
+            "fieldName": "expression/in_osm",
+            "isEditable": true,
+            "visible": false
+          },
+          {
+            "fieldName": "expression/copyright_msg",
+            "isEditable": true,
+            "visible": false
+          }
+        ],
+        "title": "{expression/osm_building}"
+      },
+      "screenSizePerspective": true
+    },
+    {
+      "id": "18c7da674e9-layer-87",
+      "showLegend": true,
+      "title": "Shopping Center Data by State",
+      "url": "https://services1.arcgis.com/VKXrirzMEEFbJou8/arcgis/rest/services/Shopping_Center_Data_by_State_b40eb/FeatureServer/0",
+      "visibility": true,
+      "itemId": "1c1743a94b7b45f195aae17d738fb57a",
+      "layerType": "ArcGISFeatureLayer",
+      "layerDefinition": {
+        "maxScale": 6200000,
+        "definitionExpression": null,
+        "elevationInfo": {
+          "mode": "relativeToScene",
+          "offset": 10000
+        },
+        "fieldConfigurations": [
+          {
+            "name": "Point_Count",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "SUM_LeaseRevenue",
+            "fieldFormat": {
+              "type": "number",
+              "maximumFractionDigits": 0,
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "SUM_Occ_Rate_PY2",
+            "fieldFormat": {
+              "type": "number",
+              "maximumFractionDigits": 0,
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "SUM_OccRate_CY3",
+            "fieldFormat": {
+              "type": "number",
+              "maximumFractionDigits": 4,
+              "minimumFractionDigits": 4,
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "SUM_TenantCountPY4",
+            "fieldFormat": {
+              "type": "number",
+              "maximumFractionDigits": 4,
+              "minimumFractionDigits": 4,
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "SUM_TenantCountCY5",
+            "fieldFormat": {
+              "type": "number",
+              "maximumFractionDigits": 4,
+              "minimumFractionDigits": 4,
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "SQMI",
+            "fieldFormat": {
+              "type": "number",
+              "maximumFractionDigits": 4,
+              "minimumFractionDigits": 4,
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "POPULATION",
+            "fieldFormat": {
+              "type": "number",
+              "maximumFractionDigits": 0,
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "PercentOc",
+            "fieldFormat": {
+              "type": "number",
+              "minimumFractionDigits": 2,
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "AnalysisArea",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "Shape__Area",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "Shape__Length",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "Leased_Rev",
+            "fieldFormat": {
+              "type": "number",
+              "minimumFractionDigits": 2,
+              "useGrouping": "always"
+            }
+          }
+        ],
+        "drawingInfo": {
+          "labelingInfo": [
+            {
+              "labelExpression": "[LeasveRevDivide]",
+              "labelExpressionInfo": {
+                "expression": "$feature[\"LeasveRevDivide\"]"
+              },
+              "symbol": {
+                "type": "LabelSymbol3D",
+                "symbolLayers": [
+                  {
+                    "type": "Text",
+                    "halo": {
+                      "color": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "transparency": 50,
+                      "size": 1
+                    },
+                    "material": {
+                      "color": [
+                        255,
+                        255,
+                        255
+                      ]
+                    },
+                    "size": 11
+                  }
+                ]
+              },
+              "useCodedValues": true
+            }
+          ],
+          "renderer": {
+            "authoringInfo": {
+              "lengthUnit": "feet",
+              "visualVariables": [
+                {
+                  "field": "LeasveRevDivide",
+                  "maxSliderValue": 2708214,
+                  "minSliderValue": 2400,
+                  "theme": "high-to-low",
+                  "type": "colorInfo"
+                }
+              ]
+            },
+            "type": "classBreaks",
+            "visualVariables": [
+              {
+                "type": "colorInfo",
+                "field": "LeasveRevDivide",
+                "stops": [
+                  {
+                    "color": [
+                      245,
+                      255,
+                      242,
+                      255
+                    ],
+                    "label": "< 2,400",
+                    "value": 2400
+                  },
+                  {
+                    "color": [
+                      183,
+                      227,
+                      178,
+                      255
+                    ],
+                    "value": 200017.25
+                  },
+                  {
+                    "color": [
+                      114,
+                      198,
+                      109,
+                      255
+                    ],
+                    "label": "397,634.5",
+                    "value": 397634.5
+                  },
+                  {
+                    "color": [
+                      91,
+                      151,
+                      86,
+                      255
+                    ],
+                    "value": 595251.75
+                  },
+                  {
+                    "color": [
+                      67,
+                      104,
+                      63,
+                      255
+                    ],
+                    "label": "> 792,869",
+                    "value": 792869
+                  }
+                ]
+              },
+              {
+                "type": "sizeInfo",
+                "field": "LeasveRevDivide",
+                "valueUnit": "feet"
+              }
+            ],
+            "classBreakInfos": [
+              {
+                "classMaxValue": 1.7976931348623157e+308,
+                "symbol": {
+                  "type": "PolygonSymbol3D",
+                  "symbolLayers": [
+                    {
+                      "type": "Extrude",
+                      "size": 1,
+                      "material": {
+                        "color": [
+                          170,
+                          170,
+                          170
+                        ]
+                      },
+                      "edges": {
+                        "type": "solid",
+                        "color": [
+                          0,
+                          0,
+                          0
+                        ],
+                        "transparency": 35,
+                        "size": 1
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "field": "LeasveRevDivide",
+            "minValue": -1.7976931348623157e+308
+          }
+        }
+      },
+      "showLabels": true,
+      "popupInfo": {
+        "popupElements": [
+          {
+            "type": "fields",
+            "description": "Lease Revenue",
+            "fieldInfos": [],
+            "title": "${Leased_Rev}"
+          }
+        ],
+        "fieldInfos": [
+          {
+            "fieldName": "Point_Count",
+            "format": {
+              "digitSeparator": true
+            },
+            "isEditable": true,
+            "label": "Count of Points",
+            "tooltip": "Count of Points",
+            "visible": true
+          },
+          {
+            "fieldName": "SUM_LeaseRevenue",
+            "format": {
+              "digitSeparator": true,
+              "places": 0
+            },
+            "isEditable": true,
+            "label": "Sum LeaseRevenue",
+            "tooltip": "Sum LeaseRevenue",
+            "visible": true
+          },
+          {
+            "fieldName": "SUM_Occ_Rate_PY2",
+            "format": {
+              "digitSeparator": true,
+              "places": 0
+            },
+            "isEditable": true,
+            "label": "Sum Occ. Rate PY2",
+            "tooltip": "Sum Occ. Rate PY2",
+            "visible": true
+          },
+          {
+            "fieldName": "SUM_OccRate_CY3",
+            "format": {
+              "digitSeparator": true,
+              "places": 4
+            },
+            "isEditable": true,
+            "label": "Sum Occ.Rate CY3",
+            "tooltip": "Sum Occ.Rate CY3",
+            "visible": true
+          },
+          {
+            "fieldName": "SUM_TenantCountPY4",
+            "format": {
+              "digitSeparator": true,
+              "places": 4
+            },
+            "isEditable": true,
+            "label": "Sum TenantCountPY4",
+            "tooltip": "Sum TenantCountPY4",
+            "visible": true
+          },
+          {
+            "fieldName": "SUM_TenantCountCY5",
+            "format": {
+              "digitSeparator": true,
+              "places": 4
+            },
+            "isEditable": true,
+            "label": "Sum TenantCountCY5",
+            "tooltip": "Sum TenantCountCY5",
+            "visible": true
+          },
+          {
+            "fieldName": "FIPS",
+            "isEditable": true,
+            "label": "FIPS",
+            "tooltip": "FIPS",
+            "visible": true
+          },
+          {
+            "fieldName": "STATE",
+            "isEditable": true,
+            "label": "STATE",
+            "tooltip": "STATE",
+            "visible": true
+          },
+          {
+            "fieldName": "ST_ABBREV",
+            "isEditable": true,
+            "label": "ST ABBREV",
+            "tooltip": "ST ABBREV",
+            "visible": true
+          },
+          {
+            "fieldName": "SQMI",
+            "format": {
+              "digitSeparator": true,
+              "places": 4
+            },
+            "isEditable": true,
+            "label": "SQMI",
+            "tooltip": "SQMI",
+            "visible": true
+          },
+          {
+            "fieldName": "POPULATION",
+            "isEditable": true,
+            "label": "POP2014",
+            "tooltip": "POP2014",
+            "visible": true
+          },
+          {
+            "fieldName": "PercentOc",
+            "format": {
+              "digitSeparator": true,
+              "places": 2
+            },
+            "isEditable": true,
+            "label": "Percent Occupancy",
+            "tooltip": "",
+            "visible": true
+          },
+          {
+            "fieldName": "OBJECTID",
+            "isEditable": true,
+            "label": "",
+            "visible": false
+          },
+          {
+            "fieldName": "AnalysisArea",
+            "isEditable": true,
+            "label": "Area in Square Miles",
+            "visible": false
+          },
+          {
+            "fieldName": "Shape__Area",
+            "isEditable": true,
+            "label": "Shape__Area",
+            "visible": false
+          },
+          {
+            "fieldName": "Shape__Length",
+            "isEditable": true,
+            "label": "Shape__Length",
+            "visible": false
+          },
+          {
+            "fieldName": "Leased_Rev",
+            "format": {
+              "digitSeparator": true,
+              "places": 2
+            },
+            "isEditable": true,
+            "label": "Leased Revenue",
+            "tooltip": "",
+            "visible": true
+          }
+        ],
+        "title": "{STATE}"
+      },
+      "screenSizePerspective": true
+    },
+    {
+      "id": "18c7da9c0a7-layer-88",
+      "showLegend": true,
+      "disablePopup": true,
+      "title": "Shopping Centers",
+      "url": "https://services1.arcgis.com/VKXrirzMEEFbJou8/arcgis/rest/services/Enriched_Shopping_Centers_a86c8/FeatureServer/0",
+      "visibility": true,
+      "itemId": "d4b16d4863f04f8d83bb7e65142621e1",
+      "layerType": "ArcGISFeatureLayer",
+      "layerDefinition": {
+        "minScale": 2900000,
+        "maxScale": 0,
+        "definitionExpression": null,
+        "elevationInfo": {
+          "mode": "relativeToScene",
+          "offset": 0
+        },
+        "fieldConfigurations": [
+          {
+            "alias": "Dominant Tapestry Segment Name",
+            "name": "TSEGNAME"
+          },
+          {
+            "alias": "Dominant Tapestry Number",
+            "name": "TSEGNUM",
+            "fieldFormat": {
+              "type": "number",
+              "minimumFractionDigits": 2,
+              "useGrouping": "always"
+            }
+          },
+          {
+            "alias": "Dominant Tapestry Segment",
+            "name": "TSEGCODE"
+          },
+          {
+            "alias": "Median Household Income",
+            "name": "MEDHINC_CY",
+            "fieldFormat": {
+              "type": "number",
+              "minimumFractionDigits": 2,
+              "useGrouping": "always"
+            }
+          },
+          {
+            "alias": "Total Daytime Population",
+            "name": "DPOP_CY",
+            "fieldFormat": {
+              "type": "number",
+              "minimumFractionDigits": 2,
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "POPGRWCYFY",
+            "fieldFormat": {
+              "type": "number",
+              "minimumFractionDigits": 2,
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "Athletic_6",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "Beauty__Personal_Services7",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "Bookstores8",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "bufferRadii",
+            "fieldFormat": {
+              "type": "number",
+              "minimumFractionDigits": 2,
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "Childrens_Apparel9",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "CreationDate",
+            "fieldFormat": {
+              "type": "date-time",
+              "dateStyle": "short",
+              "hour12": "always",
+              "timeStyle": "short"
+            }
+          },
+          {
+            "name": "EditDate",
+            "fieldFormat": {
+              "type": "date-time",
+              "dateStyle": "short",
+              "hour12": "always",
+              "timeStyle": "short"
+            }
+          },
+          {
+            "name": "ENRICH_FID",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "Family_Apparel10",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "Fashion_AccessApparel11",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "Fine_Jewelry12",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "Furniture14",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "always"
+            }
+          },
+          {
+            "alias": "Gross leasable area (GLA) ",
+            "name": "Gross_GLA",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "HasData",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "Home_Entertainment13",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "Latitude",
+            "fieldFormat": {
+              "type": "number",
+              "minimumFractionDigits": 2,
+              "useGrouping": "always"
+            }
+          },
+          {
+            "alias": "Leased Revenue",
+            "name": "LeaseRevenue",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "Longitude",
+            "fieldFormat": {
+              "type": "number",
+              "minimumFractionDigits": 2,
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "Mens_Apparel15",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "Occ_Rate_PY2",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "always"
+            }
+          },
+          {
+            "alias": "Current Occupancy",
+            "name": "OccRate_CY3",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "Rank",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "Restaurants16",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "Teen_Apparel17",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "always"
+            }
+          },
+          {
+            "alias": "Tenant Count",
+            "name": "TenantCountCY5",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "TenantCountPY4",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "Toys18",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "Wireless_ServiceAccess19",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "Womens_Apparel20",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "Womens_Shoes21",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "LeasedREV3",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "always"
+            }
+          }
+        ],
+        "drawingInfo": {
+          "labelingInfo": [
+            {
+              "labelExpression": "[OccRate_CY3]",
+              "labelExpressionInfo": {
+                "expression": "$feature[\"OccRate_CY3\"]"
+              },
+              "labelPlacement": "esriServerPointLabelPlacementCenterCenter",
+              "symbol": {
+                "type": "LabelSymbol3D",
+                "symbolLayers": [
+                  {
+                    "type": "Text",
+                    "halo": {
+                      "color": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "transparency": 50,
+                      "size": 1
+                    },
+                    "material": {
+                      "color": [
+                        255,
+                        255,
+                        255
+                      ]
+                    },
+                    "size": 14
+                  }
+                ]
+              },
+              "useCodedValues": true
+            }
+          ],
+          "renderer": {
+            "authoringInfo": {
+              "type": "univariateColorSize",
+              "visualVariables": [
+                {
+                  "field": "OccRate_CY3",
+                  "maxSliderValue": 100,
+                  "minSliderValue": 0,
+                  "theme": "high-to-low",
+                  "type": "colorInfo"
+                },
+                {
+                  "field": "OccRate_CY3",
+                  "maxSliderValue": 100,
+                  "minSliderValue": 0,
+                  "theme": "high-to-low",
+                  "type": "sizeInfo"
+                }
+              ]
+            },
+            "type": "classBreaks",
+            "visualVariables": [
+              {
+                "type": "colorInfo",
+                "field": "OccRate_CY3",
+                "stops": [
+                  {
+                    "color": [
+                      203,
+                      246,
+                      217,
+                      255
+                    ],
+                    "label": "< 0",
+                    "value": 0
+                  },
+                  {
+                    "color": [
+                      100,
+                      210,
+                      162,
+                      255
+                    ],
+                    "value": 25
+                  },
+                  {
+                    "color": [
+                      51,
+                      181,
+                      129,
+                      255
+                    ],
+                    "label": "50",
+                    "value": 50
+                  },
+                  {
+                    "color": [
+                      54,
+                      129,
+                      101,
+                      255
+                    ],
+                    "value": 75
+                  },
+                  {
+                    "color": [
+                      57,
+                      84,
+                      76,
+                      255
+                    ],
+                    "label": "> 100",
+                    "value": 100
+                  }
+                ]
+              },
+              {
+                "type": "sizeInfo",
+                "field": "OccRate_CY3",
+                "axis": "height",
+                "maxDataValue": 100,
+                "maxSize": 75,
+                "minDataValue": 0,
+                "minSize": 18.75
+              }
+            ],
+            "classBreakInfos": [
+              {
+                "classMaxValue": 1.7976931348623157e+308,
+                "symbol": {
+                  "type": "PointSymbol3D",
+                  "symbolLayers": [
+                    {
+                      "type": "Icon",
+                      "resource": {
+                        "href": "https://static.arcgis.com/arcgis/styleItems/Icons/web/resource/StandingCircle.svg"
+                      },
+                      "size": 9
+                    }
+                  ],
+                  "styleOrigin": {
+                    "styleName": "EsriIconsStyle",
+                    "name": "Standing Circle"
+                  },
+                  "verticalOffset": {
+                    "screenLength": 40,
+                    "maxWorldLength": 500000
+                  },
+                  "callout": {
+                    "type": "line",
+                    "color": [
+                      255,
+                      255,
+                      255
+                    ],
+                    "size": 0.75
+                  }
+                }
+              }
+            ],
+            "field": "OccRate_CY3",
+            "minValue": -1.7976931348623157e+308
+          }
+        }
+      },
+      "showLabels": true,
+      "popupInfo": {
+        "popupElements": [
+          {
+            "type": "fields",
+            "description": "",
+            "fieldInfos": [
+              {
+                "fieldFormat": {
+                  "type": "number",
+                  "maximumFractionDigits": 0,
+                  "useGrouping": "always"
+                },
+                "fieldName": "OccRate_CY3",
+                "format": {
+                  "digitSeparator": true,
+                  "places": 0
+                },
+                "isEditable": true,
+                "label": "Current Occupancy",
+                "visible": true
+              },
+              {
+                "fieldFormat": {
+                  "type": "number",
+                  "maximumFractionDigits": 0,
+                  "useGrouping": "always"
+                },
+                "fieldName": "LeaseRevenue",
+                "format": {
+                  "digitSeparator": true,
+                  "places": 0
+                },
+                "isEditable": true,
+                "label": "Leased Revenue",
+                "visible": true
+              },
+              {
+                "fieldFormat": {
+                  "type": "number",
+                  "maximumFractionDigits": 0,
+                  "useGrouping": "always"
+                },
+                "fieldName": "TenantCountCY5",
+                "format": {
+                  "digitSeparator": true,
+                  "places": 0
+                },
+                "isEditable": true,
+                "label": "Tenant Count",
+                "visible": true
+              },
+              {
+                "fieldFormat": {
+                  "type": "number",
+                  "maximumFractionDigits": 0,
+                  "useGrouping": "always"
+                },
+                "fieldName": "Gross_GLA",
+                "format": {
+                  "digitSeparator": true,
+                  "places": 0
+                },
+                "isEditable": true,
+                "label": "Gross leasable area (GLA) ",
+                "visible": true
+              },
+              {
+                "fieldName": "TSEGNAME",
+                "isEditable": true,
+                "label": "Dominant Tapestry Segment Name",
+                "visible": true
+              },
+              {
+                "fieldFormat": {
+                  "type": "number",
+                  "minimumFractionDigits": 2,
+                  "useGrouping": "always"
+                },
+                "fieldName": "MEDHINC_CY",
+                "format": {
+                  "digitSeparator": true,
+                  "places": 2
+                },
+                "isEditable": true,
+                "label": "Median Household Income",
+                "visible": true
+              },
+              {
+                "fieldFormat": {
+                  "type": "number",
+                  "minimumFractionDigits": 2,
+                  "useGrouping": "always"
+                },
+                "fieldName": "DPOP_CY",
+                "format": {
+                  "digitSeparator": true,
+                  "places": 2
+                },
+                "isEditable": true,
+                "label": "Total Daytime Population",
+                "visible": true
+              }
+            ],
+            "title": ""
+          }
+        ],
+        "fieldInfos": [
+          {
+            "fieldName": "OBJECTID",
+            "isEditable": false,
+            "label": "OBJECTID",
+            "visible": false
+          },
+          {
+            "fieldName": "TSEGNAME",
+            "isEditable": true,
+            "label": "Dominant Tapestry Segment Name",
+            "visible": true
+          },
+          {
+            "fieldName": "TSEGNUM",
+            "format": {
+              "digitSeparator": true,
+              "places": 2
+            },
+            "isEditable": true,
+            "label": "Dominant Tapestry Number",
+            "visible": false
+          },
+          {
+            "fieldName": "TSEGCODE",
+            "isEditable": true,
+            "label": "Dominant Tapestry Segment",
+            "visible": false
+          },
+          {
+            "fieldName": "MEDHINC_CY",
+            "format": {
+              "digitSeparator": true,
+              "places": 2
+            },
+            "isEditable": true,
+            "label": "Median Household Income",
+            "visible": true
+          },
+          {
+            "fieldName": "DPOP_CY",
+            "format": {
+              "digitSeparator": true,
+              "places": 2
+            },
+            "isEditable": true,
+            "label": "Total Daytime Population",
+            "visible": true
+          },
+          {
+            "fieldName": "POPGRWCYFY",
+            "format": {
+              "digitSeparator": true,
+              "places": 2
+            },
+            "isEditable": true,
+            "label": "2017-2022 Growth/Yr: Population",
+            "visible": false
+          },
+          {
+            "fieldName": "aggregationMethod",
+            "isEditable": true,
+            "label": "aggregationMethod",
+            "visible": false
+          },
+          {
+            "fieldName": "areaType",
+            "isEditable": true,
+            "label": "areaType",
+            "visible": false
+          },
+          {
+            "fieldName": "Athletic_6",
+            "format": {
+              "digitSeparator": true,
+              "places": 0
+            },
+            "isEditable": true,
+            "label": "Athletic 6",
+            "visible": false
+          },
+          {
+            "fieldName": "Beauty__Personal_Services7",
+            "format": {
+              "digitSeparator": true,
+              "places": 0
+            },
+            "isEditable": true,
+            "label": "Beauty & Personal Services7",
+            "visible": false
+          },
+          {
+            "fieldName": "Bookstores8",
+            "format": {
+              "digitSeparator": true,
+              "places": 0
+            },
+            "isEditable": true,
+            "label": "Bookstores8",
+            "visible": false
+          },
+          {
+            "fieldName": "bufferRadii",
+            "format": {
+              "digitSeparator": true,
+              "places": 2
+            },
+            "isEditable": true,
+            "label": "bufferRadii",
+            "visible": false
+          },
+          {
+            "fieldName": "bufferUnits",
+            "isEditable": true,
+            "label": "bufferUnits",
+            "visible": false
+          },
+          {
+            "fieldName": "bufferUnitsAlias",
+            "isEditable": true,
+            "label": "bufferUnitsAlias",
+            "visible": false
+          },
+          {
+            "fieldName": "Childrens_Apparel9",
+            "format": {
+              "digitSeparator": true,
+              "places": 0
+            },
+            "isEditable": true,
+            "label": "Children's Apparel9",
+            "visible": false
+          },
+          {
+            "fieldName": "City",
+            "isEditable": true,
+            "label": "City",
+            "visible": false
+          },
+          {
+            "fieldName": "CreationDate",
+            "isEditable": true,
+            "label": "CreationDate",
+            "visible": false
+          },
+          {
+            "fieldName": "Creator",
+            "isEditable": true,
+            "label": "Creator",
+            "visible": false
+          },
+          {
+            "fieldName": "EditDate",
+            "isEditable": true,
+            "label": "EditDate",
+            "visible": false
+          },
+          {
+            "fieldName": "Editor",
+            "isEditable": true,
+            "label": "Editor",
+            "visible": false
+          },
+          {
+            "fieldName": "ENRICH_FID",
+            "format": {
+              "digitSeparator": true,
+              "places": 0
+            },
+            "isEditable": true,
+            "label": "ENRICH_FID",
+            "visible": false
+          },
+          {
+            "fieldName": "Family_Apparel10",
+            "format": {
+              "digitSeparator": true,
+              "places": 0
+            },
+            "isEditable": true,
+            "label": "Family Apparel10",
+            "visible": false
+          },
+          {
+            "fieldName": "Fashion_AccessApparel11",
+            "format": {
+              "digitSeparator": true,
+              "places": 0
+            },
+            "isEditable": true,
+            "label": "Fashion Access./Apparel11",
+            "visible": false
+          },
+          {
+            "fieldName": "Fine_Jewelry12",
+            "format": {
+              "digitSeparator": true,
+              "places": 0
+            },
+            "isEditable": true,
+            "label": "Fine Jewelry12",
+            "visible": false
+          },
+          {
+            "fieldName": "Furniture14",
+            "format": {
+              "digitSeparator": true,
+              "places": 0
+            },
+            "isEditable": true,
+            "label": "Furniture14",
+            "visible": false
+          },
+          {
+            "fieldName": "Gross_GLA",
+            "format": {
+              "digitSeparator": true,
+              "places": 0
+            },
+            "isEditable": true,
+            "label": "Gross leasable area (GLA) ",
+            "visible": true
+          },
+          {
+            "fieldName": "HasData",
+            "format": {
+              "digitSeparator": true,
+              "places": 0
+            },
+            "isEditable": true,
+            "label": "HasData",
+            "visible": false
+          },
+          {
+            "fieldName": "Home_Entertainment13",
+            "format": {
+              "digitSeparator": true,
+              "places": 0
+            },
+            "isEditable": true,
+            "label": "Home Entertainment13",
+            "visible": false
+          },
+          {
+            "fieldName": "ID",
+            "isEditable": true,
+            "label": "ID",
+            "visible": false
+          },
+          {
+            "fieldName": "Latitude",
+            "format": {
+              "digitSeparator": true,
+              "places": 2
+            },
+            "isEditable": true,
+            "label": "Latitude",
+            "visible": false
+          },
+          {
+            "fieldName": "LeaseRevenue",
+            "format": {
+              "digitSeparator": true,
+              "places": 0
+            },
+            "isEditable": true,
+            "label": "Leased Revenue",
+            "visible": true
+          },
+          {
+            "fieldName": "Longitude",
+            "format": {
+              "digitSeparator": true,
+              "places": 2
+            },
+            "isEditable": true,
+            "label": "Longitude",
+            "visible": false
+          },
+          {
+            "fieldName": "Mens_Apparel15",
+            "format": {
+              "digitSeparator": true,
+              "places": 0
+            },
+            "isEditable": true,
+            "label": "Men's Apparel15",
+            "visible": false
+          },
+          {
+            "fieldName": "MSA",
+            "isEditable": true,
+            "label": "MSA",
+            "visible": false
+          },
+          {
+            "fieldName": "Occ_Rate_PY2",
+            "format": {
+              "digitSeparator": true,
+              "places": 0
+            },
+            "isEditable": true,
+            "label": "Occ. Rate PY2",
+            "visible": false
+          },
+          {
+            "fieldName": "OccRate_CY3",
+            "format": {
+              "digitSeparator": true,
+              "places": 0
+            },
+            "isEditable": true,
+            "label": "Current Occupancy",
+            "visible": true
+          },
+          {
+            "fieldName": "Project_ID",
+            "isEditable": true,
+            "label": "Project_ID",
+            "visible": false
+          },
+          {
+            "fieldName": "Rank",
+            "format": {
+              "digitSeparator": true,
+              "places": 0
+            },
+            "isEditable": true,
+            "label": "Rank",
+            "visible": false
+          },
+          {
+            "fieldName": "Restaurants16",
+            "format": {
+              "digitSeparator": true,
+              "places": 0
+            },
+            "isEditable": true,
+            "label": "Restaurants16",
+            "visible": false
+          },
+          {
+            "fieldName": "Site_Name",
+            "isEditable": true,
+            "label": "Site_Name",
+            "visible": false
+          },
+          {
+            "fieldName": "sourceCountry",
+            "isEditable": true,
+            "label": "sourceCountry",
+            "visible": false
+          },
+          {
+            "fieldName": "State",
+            "isEditable": true,
+            "label": "State",
+            "visible": false
+          },
+          {
+            "fieldName": "Teen_Apparel17",
+            "format": {
+              "digitSeparator": true,
+              "places": 0
+            },
+            "isEditable": true,
+            "label": "Teen Apparel17",
+            "visible": false
+          },
+          {
+            "fieldName": "TenantCountCY5",
+            "format": {
+              "digitSeparator": true,
+              "places": 0
+            },
+            "isEditable": true,
+            "label": "Tenant Count",
+            "visible": true
+          },
+          {
+            "fieldName": "TenantCountPY4",
+            "format": {
+              "digitSeparator": true,
+              "places": 0
+            },
+            "isEditable": true,
+            "label": "TenantCountPY4",
+            "visible": false
+          },
+          {
+            "fieldName": "Toys18",
+            "format": {
+              "digitSeparator": true,
+              "places": 0
+            },
+            "isEditable": true,
+            "label": "Toys18",
+            "visible": false
+          },
+          {
+            "fieldName": "Wireless_ServiceAccess19",
+            "format": {
+              "digitSeparator": true,
+              "places": 0
+            },
+            "isEditable": true,
+            "label": "Wireless Service/Access.19",
+            "visible": false
+          },
+          {
+            "fieldName": "Womens_Apparel20",
+            "format": {
+              "digitSeparator": true,
+              "places": 0
+            },
+            "isEditable": true,
+            "label": "Women's Apparel20",
+            "visible": false
+          },
+          {
+            "fieldName": "Womens_Shoes21",
+            "format": {
+              "digitSeparator": true,
+              "places": 0
+            },
+            "isEditable": true,
+            "label": "Women's Shoes21",
+            "visible": false
+          },
+          {
+            "fieldName": "GlobalID",
+            "isEditable": true,
+            "label": "GlobalID",
+            "visible": false
+          },
+          {
+            "fieldName": "LeasedREV3",
+            "isEditable": true,
+            "label": "Leased Revenue 3D",
+            "visible": false
+          }
+        ],
+        "title": "Shopping Centers: {Site_Name}"
+      },
+      "screenSizePerspective": true
+    },
+    {
+      "id": "18cf54278fd-layer-98",
+      "showLegend": true,
+      "disablePopup": false,
+      "title": "DPR Tree Points",
+      "url": "https://arlgis.arlingtonva.us/arcgis/rest/services/Open_Data/od_DPR_Tree_Points/FeatureServer/0",
+      "visibility": false,
+      "itemId": "7d96e6e61ae348959c8ad597ce89539a",
+      "layerType": "ArcGISFeatureLayer",
+      "layerDefinition": {
+        "minScale": 0,
+        "maxScale": 0,
+        "elevationInfo": {
+          "mode": "relativeToGround",
+          "offset": 0
+        },
+        "fieldConfigurations": [
+          {
+            "name": "AddressNumber",
+            "fieldFormat": {
+              "type": "number",
+              "minimumFractionDigits": 2,
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "AwardDate",
+            "fieldFormat": {
+              "type": "date-time",
+              "dateStyle": "short",
+              "hour12": "always",
+              "timeStyle": "short"
+            }
+          },
+          {
+            "name": "AwardScore",
+            "fieldFormat": {
+              "type": "number",
+              "minimumFractionDigits": 2,
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "cgGeoSyncDate",
+            "fieldFormat": {
+              "type": "date-time",
+              "dateStyle": "short",
+              "hour12": "always",
+              "timeStyle": "short"
+            }
+          },
+          {
+            "name": "cgLastModified",
+            "fieldFormat": {
+              "type": "date-time",
+              "dateStyle": "short",
+              "hour12": "always",
+              "timeStyle": "short"
+            }
+          },
+          {
+            "name": "CircumferenceFt",
+            "fieldFormat": {
+              "type": "number",
+              "minimumFractionDigits": 2,
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "CrownSpreadFt1",
+            "fieldFormat": {
+              "type": "number",
+              "minimumFractionDigits": 2,
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "CrownSpreadFt2",
+            "fieldFormat": {
+              "type": "number",
+              "minimumFractionDigits": 2,
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "DBHIn",
+            "fieldFormat": {
+              "type": "number",
+              "minimumFractionDigits": 2,
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "DBHStem1",
+            "fieldFormat": {
+              "type": "number",
+              "minimumFractionDigits": 2,
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "DBHStem2",
+            "fieldFormat": {
+              "type": "number",
+              "minimumFractionDigits": 2,
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "DBHStem3",
+            "fieldFormat": {
+              "type": "number",
+              "minimumFractionDigits": 2,
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "DBHStem4",
+            "fieldFormat": {
+              "type": "number",
+              "minimumFractionDigits": 2,
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "DBHStem5",
+            "fieldFormat": {
+              "type": "number",
+              "minimumFractionDigits": 2,
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "EntryDate",
+            "fieldFormat": {
+              "type": "date-time",
+              "dateStyle": "short",
+              "hour12": "always",
+              "timeStyle": "short"
+            }
+          },
+          {
+            "name": "HeightFt",
+            "fieldFormat": {
+              "type": "number",
+              "minimumFractionDigits": 2,
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "Inactive",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "Installed",
+            "fieldFormat": {
+              "type": "date-time",
+              "dateStyle": "short",
+              "hour12": "always",
+              "timeStyle": "short"
+            }
+          },
+          {
+            "name": "Replaced",
+            "fieldFormat": {
+              "type": "date-time",
+              "dateStyle": "short",
+              "hour12": "always",
+              "timeStyle": "short"
+            }
+          },
+          {
+            "name": "Retired",
+            "fieldFormat": {
+              "type": "date-time",
+              "dateStyle": "short",
+              "hour12": "always",
+              "timeStyle": "short"
+            }
+          },
+          {
+            "name": "SpaceLengthFt",
+            "fieldFormat": {
+              "type": "number",
+              "minimumFractionDigits": 2,
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "SpaceWidthFt",
+            "fieldFormat": {
+              "type": "number",
+              "minimumFractionDigits": 2,
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "Stake",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "always"
+            }
+          },
+          {
+            "name": "WarrantyExpirationDate",
+            "fieldFormat": {
+              "type": "date-time",
+              "dateStyle": "short",
+              "hour12": "always",
+              "timeStyle": "short"
+            }
+          }
+        ],
+        "drawingInfo": {
+          "renderer": {
+            "authoringInfo": {
+              "lengthUnit": "meters"
+            },
+            "type": "simple",
+            "visualVariables": [
+              {
+                "type": "sizeInfo",
+                "field": "SpaceWidthFt",
+                "axis": "height",
+                "valueUnit": "meters"
+              }
+            ],
+            "symbol": {
+              "type": "PointSymbol3D",
+              "symbolLayers": [
+                {
+                  "type": "Object",
+                  "resource": {
+                    "href": "https://static.arcgis.com/arcgis/styleItems/RealisticTrees/gltf/resource/PlatanusOccidentalis.glb"
+                  }
+                }
+              ],
+              "styleOrigin": {
+                "styleName": "EsriRealisticTreesStyle",
+                "name": "Platanus"
+              }
+            }
+          }
+        }
+      },
+      "showLabels": false,
+      "popupInfo": {
+        "popupElements": [
+          {
+            "type": "fields"
+          },
+          {
+            "type": "attachments",
+            "displayType": "auto"
+          }
+        ],
+        "showAttachments": true,
+        "fieldInfos": [
+          {
+            "fieldName": "OBJECTID",
+            "isEditable": false,
+            "label": "OBJECTID",
+            "visible": false
+          },
+          {
+            "fieldName": "AddressNumber",
+            "format": {
+              "digitSeparator": true,
+              "places": 2
+            },
+            "isEditable": true,
+            "label": "AddressNumber",
+            "visible": true
+          },
+          {
+            "fieldName": "Award",
+            "isEditable": true,
+            "label": "Award",
+            "visible": true
+          },
+          {
+            "fieldName": "AwardDate",
+            "isEditable": true,
+            "label": "AwardDate",
+            "visible": true
+          },
+          {
+            "fieldName": "AwardScore",
+            "format": {
+              "digitSeparator": true,
+              "places": 2
+            },
+            "isEditable": true,
+            "label": "AwardScore",
+            "visible": true
+          },
+          {
+            "fieldName": "cgGeoSyncDate",
+            "isEditable": true,
+            "label": "cgGeoSyncDate",
+            "visible": true
+          },
+          {
+            "fieldName": "cgLastModified",
+            "isEditable": true,
+            "label": "cgLastModified",
+            "visible": true
+          },
+          {
+            "fieldName": "ChampionRecognition",
+            "isEditable": true,
+            "label": "ChampionRecognition",
+            "visible": true
+          },
+          {
+            "fieldName": "CircumferenceFt",
+            "format": {
+              "digitSeparator": true,
+              "places": 2
+            },
+            "isEditable": true,
+            "label": "CircumferenceFt",
+            "visible": true
+          },
+          {
+            "fieldName": "CommemorativeTree",
+            "isEditable": true,
+            "label": "CommemorativeTree",
+            "visible": true
+          },
+          {
+            "fieldName": "CommonName",
+            "isEditable": true,
+            "label": "CommonName",
+            "visible": true
+          },
+          {
+            "fieldName": "CrownClass",
+            "isEditable": true,
+            "label": "CrownClass",
+            "visible": true
+          },
+          {
+            "fieldName": "CrownShape",
+            "isEditable": true,
+            "label": "CrownShape",
+            "visible": false
+          },
+          {
+            "fieldName": "CrownSpreadFt1",
+            "format": {
+              "digitSeparator": true,
+              "places": 2
+            },
+            "isEditable": true,
+            "label": "CrownSpreadFt1",
+            "visible": true
+          },
+          {
+            "fieldName": "CrownSpreadFt2",
+            "format": {
+              "digitSeparator": true,
+              "places": 2
+            },
+            "isEditable": true,
+            "label": "CrownSpreadFt2",
+            "visible": true
+          },
+          {
+            "fieldName": "CultivarVariety",
+            "isEditable": true,
+            "label": "CultivarVariety",
+            "visible": true
+          },
+          {
+            "fieldName": "DBHIn",
+            "format": {
+              "digitSeparator": true,
+              "places": 2
+            },
+            "isEditable": true,
+            "label": "DBHIn",
+            "visible": true
+          },
+          {
+            "fieldName": "DBHStem1",
+            "format": {
+              "digitSeparator": true,
+              "places": 2
+            },
+            "isEditable": true,
+            "label": "DBHStem1",
+            "visible": true
+          },
+          {
+            "fieldName": "DBHStem2",
+            "format": {
+              "digitSeparator": true,
+              "places": 2
+            },
+            "isEditable": true,
+            "label": "DBHStem2",
+            "visible": true
+          },
+          {
+            "fieldName": "DBHStem3",
+            "format": {
+              "digitSeparator": true,
+              "places": 2
+            },
+            "isEditable": true,
+            "label": "DBHStem3",
+            "visible": true
+          },
+          {
+            "fieldName": "DBHStem4",
+            "format": {
+              "digitSeparator": true,
+              "places": 2
+            },
+            "isEditable": true,
+            "label": "DBHStem4",
+            "visible": true
+          },
+          {
+            "fieldName": "DBHStem5",
+            "format": {
+              "digitSeparator": true,
+              "places": 2
+            },
+            "isEditable": true,
+            "label": "DBHStem5",
+            "visible": true
+          },
+          {
+            "fieldName": "EntryDate",
+            "isEditable": true,
+            "label": "EntryDate",
+            "visible": true
+          },
+          {
+            "fieldName": "HeightFt",
+            "format": {
+              "digitSeparator": true,
+              "places": 2
+            },
+            "isEditable": true,
+            "label": "HeightFt",
+            "visible": true
+          },
+          {
+            "fieldName": "ID",
+            "isEditable": true,
+            "label": "ID",
+            "visible": true
+          },
+          {
+            "fieldName": "Inactive",
+            "format": {
+              "digitSeparator": true,
+              "places": 0
+            },
+            "isEditable": true,
+            "label": "Inactive",
+            "visible": true
+          },
+          {
+            "fieldName": "Installed",
+            "isEditable": true,
+            "label": "Installed",
+            "visible": true
+          },
+          {
+            "fieldName": "IntersectingStreet",
+            "isEditable": true,
+            "label": "IntersectingStreet",
+            "visible": true
+          },
+          {
+            "fieldName": "Jurisdiction",
+            "isEditable": true,
+            "label": "Jurisdiction",
+            "visible": true
+          },
+          {
+            "fieldName": "LocationDescription",
+            "isEditable": true,
+            "label": "LocationDescription",
+            "visible": true
+          },
+          {
+            "fieldName": "LocatorAddressNumber",
+            "isEditable": true,
+            "label": "LocatorAddressNumber",
+            "visible": true
+          },
+          {
+            "fieldName": "LocatorCity",
+            "isEditable": true,
+            "label": "LocatorCity",
+            "visible": true
+          },
+          {
+            "fieldName": "LocatorStreet",
+            "isEditable": true,
+            "label": "LocatorStreet",
+            "visible": true
+          },
+          {
+            "fieldName": "MapQuad",
+            "isEditable": true,
+            "label": "MapQuad",
+            "visible": true
+          },
+          {
+            "fieldName": "MemorialTree",
+            "isEditable": true,
+            "label": "MemorialTree",
+            "visible": true
+          },
+          {
+            "fieldName": "MultiStem",
+            "isEditable": true,
+            "label": "MultiStem",
+            "visible": true
+          },
+          {
+            "fieldName": "NotableTree",
+            "isEditable": true,
+            "label": "NotableTree",
+            "visible": true
+          },
+          {
+            "fieldName": "Notes",
+            "isEditable": true,
+            "label": "Notes",
+            "visible": true
+          },
+          {
+            "fieldName": "OverheadWires",
+            "isEditable": true,
+            "label": "OverheadWires",
+            "visible": true
+          },
+          {
+            "fieldName": "Owner",
+            "isEditable": true,
+            "label": "Owner",
+            "visible": true
+          },
+          {
+            "fieldName": "Ownership",
+            "isEditable": true,
+            "label": "Ownership",
+            "visible": true
+          },
+          {
+            "fieldName": "Park",
+            "isEditable": true,
+            "label": "Park",
+            "visible": true
+          },
+          {
+            "fieldName": "PlantingQuad",
+            "isEditable": true,
+            "label": "PlantingQuad",
+            "visible": true
+          },
+          {
+            "fieldName": "PlantingSpaceType",
+            "isEditable": true,
+            "label": "PlantingSpaceType",
+            "visible": true
+          },
+          {
+            "fieldName": "PSA",
+            "isEditable": true,
+            "label": "PSA",
+            "visible": true
+          },
+          {
+            "fieldName": "Recognition",
+            "isEditable": true,
+            "label": "Recognition",
+            "visible": true
+          },
+          {
+            "fieldName": "Replaced",
+            "isEditable": true,
+            "label": "Replaced",
+            "visible": true
+          },
+          {
+            "fieldName": "Retired",
+            "isEditable": true,
+            "label": "Retired",
+            "visible": true
+          },
+          {
+            "fieldName": "SeasonPlanted",
+            "isEditable": true,
+            "label": "SeasonPlanted",
+            "visible": true
+          },
+          {
+            "fieldName": "SidewalkPresent",
+            "isEditable": true,
+            "label": "SidewalkPresent",
+            "visible": true
+          },
+          {
+            "fieldName": "SiteName",
+            "isEditable": true,
+            "label": "SiteName",
+            "visible": true
+          },
+          {
+            "fieldName": "SpaceLengthFt",
+            "format": {
+              "digitSeparator": true,
+              "places": 2
+            },
+            "isEditable": true,
+            "label": "SpaceLengthFt",
+            "visible": true
+          },
+          {
+            "fieldName": "SpaceRetired",
+            "isEditable": true,
+            "label": "SpaceRetired",
+            "visible": true
+          },
+          {
+            "fieldName": "SpaceWidthFt",
+            "format": {
+              "digitSeparator": true,
+              "places": 2
+            },
+            "isEditable": true,
+            "label": "SpaceWidthFt",
+            "visible": true
+          },
+          {
+            "fieldName": "SpecialCategory",
+            "isEditable": true,
+            "label": "SpecialCategory",
+            "visible": true
+          },
+          {
+            "fieldName": "SpecimenTree",
+            "isEditable": true,
+            "label": "SpecimenTree",
+            "visible": true
+          },
+          {
+            "fieldName": "Stake",
+            "format": {
+              "digitSeparator": true,
+              "places": 0
+            },
+            "isEditable": true,
+            "label": "Stake",
+            "visible": true
+          },
+          {
+            "fieldName": "Street",
+            "isEditable": true,
+            "label": "Street",
+            "visible": true
+          },
+          {
+            "fieldName": "WarrantyExpirationDate",
+            "isEditable": true,
+            "label": "WarrantyExpirationDate",
+            "visible": true
+          },
+          {
+            "fieldName": "WateringRoute",
+            "isEditable": true,
+            "label": "WateringRoute",
+            "visible": true
+          },
+          {
+            "fieldName": "WateringStopMarked",
+            "isEditable": true,
+            "label": "WateringStopMarked",
+            "visible": true
+          }
+        ],
+        "title": "DPR Tree Points: {CommonName}"
+      },
+      "screenSizePerspective": false
+    }
+  ],
+  "baseMap": {
+    "baseMapLayers": [
+      {
+        "id": "world-hillshade-layer",
+        "showLegend": false,
+        "opacity": 1,
+        "title": "World Hillshade",
+        "url": "https://services.arcgisonline.com/arcgis/rest/services/Elevation/World_Hillshade/MapServer",
+        "visibility": true,
+        "layerType": "ArcGISTiledMapServiceLayer"
+      },
+      {
+        "id": "topo-vector-base-layer",
+        "opacity": 1,
+        "title": "World Topo",
+        "visibility": true,
+        "layerType": "VectorTileLayer",
+        "styleUrl": "https://cdn.arcgis.com/sharing/rest/content/items/7dc6cea0b1764a1f9af2e679f642f0f5/resources/styles/root.json"
+      }
+    ],
+    "id": "topo-vector",
+    "title": "Topographic",
+    "elevationLayers": [
+      {
+        "id": "globalElevation",
+        "listMode": "hide",
+        "title": "Terrain3D",
+        "url": "https://elevation3d.arcgis.com/arcgis/rest/services/WorldElevation3D/Terrain3D/ImageServer",
+        "visibility": true,
+        "layerType": "ArcGISTiledElevationServiceLayer"
+      }
+    ]
+  },
+  "ground": {
+    "layers": [
+      {
+        "id": "globalElevation",
+        "listMode": "hide",
+        "title": "Terrain3D",
+        "url": "https://elevation3d.arcgis.com/arcgis/rest/services/WorldElevation3D/Terrain3D/ImageServer",
+        "visibility": true,
+        "layerType": "ArcGISTiledElevationServiceLayer"
+      }
+    ],
+    "transparency": 0,
+    "navigationConstraint": {
+      "type": "stayAbove"
+    }
+  },
+  "heightModelInfo": {
+    "heightModel": "gravity_related_height",
+    "heightUnit": "meter"
+  },
+  "version": "1.40",
+  "authoringApp": "ArcGIS API for JavaScript",
+  "authoringAppVersion": "5.2",
+  "presentation": {
+    "slides": [
+      {
+        "id": "18c7e2745e3-slide-0",
+        "title": {
+          "text": "Main View"
+        },
+        "thumbnail": {
+          "url": "data:image/jpeg;base64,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"
+        },
+        "viewpoint": {
+          "camera": {
+            "position": {
+              "spatialReference": {
+                "latestWkid": 3857,
+                "wkid": 102100
+              },
+              "x": -10922488.744504059,
+              "y": 2493167.199098237,
+              "z": 5296450.336735658
+            },
+            "heading": 359.882517568565,
+            "tilt": 15.715940252276617
+          }
+        },
+        "baseMap": {
+          "baseMapLayers": [
+            {
+              "id": "VectorTile_1126",
+              "opacity": 1,
+              "title": "Navigation (Dark)",
+              "visibility": true,
+              "layerType": "VectorTileLayer",
+              "styleUrl": "https://cdn.arcgis.com/sharing/rest/content/items/7cbedf5409eb42a4b7811f4f75343f97/resources/styles/root.json"
+            }
+          ],
+          "id": "18c7e90103f-basemap-32",
+          "title": "Navigation (Dark)"
+        },
+        "ground": {
+          "transparency": 0
+        },
+        "visibleLayers": [
+          {
+            "id": "18c7e90c137-layer-105"
+          },
+          {
+            "id": "18c7da674e9-layer-87"
+          },
+          {
+            "id": "18c7da9c0a7-layer-88"
+          },
+          {
+            "id": "globalElevation"
+          }
+        ],
+        "environment": {
+          "lighting": {
+            "type": "sun",
+            "datetime": 1678905148000,
+            "displayUTCOffset": -7
+          },
+          "weather": {
+            "type": "sunny",
+            "cloudCover": 0.5
+          }
+        }
+      },
+      {
+        "id": "18c7e278828-slide-1",
+        "title": {
+          "text": "Los Angeles"
+        },
+        "thumbnail": {
+          "url": "data:image/jpeg;base64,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"
+        },
+        "viewpoint": {
+          "camera": {
+            "position": {
+              "spatialReference": {
+                "latestWkid": 3857,
+                "wkid": 102100
+              },
+              "x": -13103781.73725177,
+              "y": 3806272.602247834,
+              "z": 120074.35639838874
+            },
+            "heading": 4.598538397227959,
+            "tilt": 52.43472550723554
+          }
+        },
+        "baseMap": {
+          "baseMapLayers": [
+            {
+              "id": "188f6beaae0-layer-65",
+              "title": "Streets Dark",
+              "visibility": true,
+              "itemId": "bc599b6d741a4ac084b7eea7bf8c5938",
+              "layerType": "VectorTileLayer",
+              "styleUrl": "https://www.arcgis.com/sharing/rest/content/items/bc599b6d741a4ac084b7eea7bf8c5938/resources/styles/root.json"
+            },
+            {
+              "id": "18c7ea08c6b-layer-100",
+              "disablePopup": true,
+              "title": "Places and Labels",
+              "url": "https://basemaps3d.arcgis.com/arcgis/rest/services/OpenStreetMap3D_LightLabels_v1/SceneServer/layers/0",
+              "visibility": true,
+              "itemId": "f364b70b012a4da5a4b5921e193eac4a",
+              "layerType": "ArcGISSceneServiceLayer",
+              "layerDefinition": {
+                "definitionExpression": null
+              }
+            },
+            {
+              "id": "18c7ea08c6c-layer-101",
+              "disablePopup": true,
+              "title": "Buildings",
+              "url": "https://basemaps3d.arcgis.com/arcgis/rest/services/OpenStreetMap3D_Buildings_v1/SceneServer/layers/0",
+              "itemId": "ca0470dbbddb4db28bad74ed39949e25",
+              "layerType": "ArcGISSceneServiceLayer",
+              "layerDefinition": {
+                "definitionExpression": null,
+                "elevationInfo": {
+                  "mode": "relativeToGround"
+                },
+                "drawingInfo": {
+                  "renderer": {
+                    "authoringInfo": {},
+                    "type": "simple",
+                    "symbol": {
+                      "type": "MeshSymbol3D",
+                      "symbolLayers": [
+                        {
+                          "type": "Fill",
+                          "material": {
+                            "color": [
+                              63,
+                              67,
+                              74
+                            ],
+                            "colorMixMode": "replace"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "id": "188fb97e335-basemap-38",
+          "title": "Streets (Dark)"
+        },
+        "ground": {
+          "transparency": 0
+        },
+        "visibleLayers": [
+          {
+            "id": "18c7e90c137-layer-105"
+          },
+          {
+            "id": "18c7da674e9-layer-87"
+          },
+          {
+            "id": "18c7da9c0a7-layer-88"
+          },
+          {
+            "id": "globalElevation"
+          }
+        ],
+        "environment": {
+          "lighting": {
+            "type": "sun",
+            "datetime": 1678909851000,
+            "displayUTCOffset": -8
+          },
+          "weather": {
+            "type": "sunny",
+            "cloudCover": 0.5
+          }
+        }
+      },
+      {
+        "id": "18c7e35df02-slide-4",
+        "title": {
+          "text": "Montebello Town Square"
+        },
+        "thumbnail": {
+          "url": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAA+AHIDASIAAhEBAxEB/8QAGwAAAQUBAQAAAAAAAAAAAAAABgADBAUHAgH/xAA6EAACAQIFAQYFAwIDCQAAAAABAgMEEQAFEiExQQYTIlFhcRQygZGhBxWCQsEWF9IjJFJTVnOx0fD/xAAZAQADAQEBAAAAAAAAAAAAAAAAAgMBBAX/xAAjEQACAgEEAgIDAAAAAAAAAAAAAQIREwMSITFBUTJhUrHw/9oADAMBAAIRAxEAPwAYaSS+yG3rh6NkI8bMreQW4x3DGFmUTGVVY7+Nh7Hg9fTHM9PEJzIH1qxLC7m49yQATjqyHNiQhJp3DD2F8dipkPDNhykp1qJQIBMo07mIayT5bWsMPz5OjMjVBq4Y2JHeSaRbn1v+DgyBhREFVIv9bfXDqZnMmyuQPQ2xXZnT0dHO8Sz1buh0kJGT6hrGwI469eMR1eKfSiU1UGJO4Wx+18GZGYol7+8T23Zj7HDjZhI6hm1WPF74pRFGIwSsnoL3P1IxIp6YMFkh1hr86yv98GZezMMWTjXnqFx3Hmei5VtPs1sVMmaCmm7sySal38Lar/W+FHXRFfDl8k299SxNx/EjBmNwxZcfHs1yHFzsfGMcCsKjwsvO41WxRy1ULkk088QA3Gg7eu5OFHGKgH4dKqRhuVVRcDzwZjMUQypO0lZSxKixU7oP+ZBG5P8AIrf84u6DtxTBx8fktA4AJvHGE/scZ5RwO19FNJME+ZGlVfpbUD9seuUil0S5TpubX1sx/D4V6sX2OoV0zVf8xMn/AOn6cfyH+nCxlumm60c49O4k/wBWFhd0f6xq+/0TKdUMgVkkFo9bhyFIN9thf13x20AlB7qnmMVxcEgswuOLX3N8T/26mhjDOa5pGOpZ4I7NY9LmQA8X4I4wpaatinD5e7vTrdjHVRQDU2+90367f+scy1fyLbWR8tWEIfhBNHHvcw1Vgdze5C9LYfq0lSWMCOrbUoIY1Nx02+UcXv8AnjnyKBpHp0qgXbxFQjSxMp1A7sSLnjcX4H1g5tTVME5NVHVxO5EatVVGmNhwbljcruCbA43JfRjVdjkrmVY5kEwQEENJIW32IIYC2Gax1kMTPKKthuwKyXte17sBbax68YuMu7PT1tEq/u9BRRR2ZGpHklXzN9RUHffe42tj2q7GiCFppO0c1QwU6Y44iockW5Vtr8DyvjbsV8KyplkQKPhaVldAGJjlNrWF1F7WPJvuOPbDAnKnu6amnjRiL6nUhhta1revQ4lSVlKkyU7Td8GcE6mEYVQNxtbfn5iR6YL6bMcrkcLBLFSq50O/eBWfb5iFK+vN8AunNTipIEzlE2kCanhgA2/3lliIH/FYkE2v5EHCjy2Cm1tDDTV9UqmxV41iG/zXuGbbpYfXBVNlWXVBaSCppKhY7gd9AWVGtueoPI5xRZ7mNEe972qpNOoAGMqNOwudtt+u3TByM0kKhr6SCnLZlmEwaPxd3ArxBDwbsFII4HAxF/xBk6SyzRwmTXyzzq8h+uoG/A46YYjgpHmikniR6KTcsak3A6WKnURa2xuPa+xBleadn46ItHSQwFb97HHCZCvmfCt7epxOert6VjxjfmgVbMcwnrHMFExiXhXLEW6keLe/1thz4uthUy07fDcGSMaQY72AIUnUbn36m+NJgnLUcE2X06SU7IGXUun22I2+2GHyPvGEvcwo/wA4ADHT7eK34xF63ikOtJezPXzfMVdg02YagbG1Pf8AINjhYLu4pE8HxVZ4dtkNv/OFgyL0G37KSo7TRd6php55nAAuQEFvQ7nC/eM1mAFPQNEj8M12+u9h+MNVEfwisv7lSUWk2Apo+8cqejdQfZiMV6z5YZEV0r8wqCbDW1lby2vqH5xJUdVMarMtzCum1ZhWxgA/IZBcew2H5w9T5WrIaVDG5tZndBO1iRwq3VeOpxa0lPWOVZKWGkj1eEImtz9Te3Hv6Ysg8MUpp55i1Uw1RxmYM3JHXgn5bAWv1vYYrFSl4JS2x8lZGcoypDFmt42a471AFcc+FQLEk77b/XFJVyzZznEc2WRTT0abLAVVSVRtJLEkXH8gd+lsFlSsjrIXJooYoywle93uN7i4J2vzYiw9cVyZvSSSO9N8ZJJEyCUxRGVX1MST4QfO5Ivuu1t8WjCu2QlKzsvX2qoqaiyIyM9lheBh4Qf6yGO4BBAt16XwL1uWVs+YQy5hR0UIqVVIEoYZBHdibM1+CNuOR5cgjpq2DP6qhMQeVE1StJJYHQCQljfa/wAxBA6bYqe3NSTnHdI0iNSUrSoh8QkeQ92tgRyCdQN/6T9Hrgna7BrNJO5yWumpCRErokNhbSXYkNseSkN77/MT64FViBlDyHvY2Xbx6dyOt/I4Ks+Qx9lAqFAs2YlfmGoCGMIptzbxtv0288BcwXuQ2pgxJ9jjbFQ8zP3ikaQQAPAV6bcDGwdn+yB7R9h6WSWvlhvcxxD/AGikhju3mbdBxjFo2fYaiTjYv0m7Q/DUoy+dgpiJdVO99Wxsen3xHWtRtFdJJumaD2SyV8gyYUBzA1EUchu5WwBJ4UdPzvfF1JUHUsqqyxoukHYk36enGI1QFp4g6StpYbAE3Pptyfp98eUdN3IcO6BF2A3Y+2+OK03bOmqVIGKnszS1FTLMcwq4zI5couYFAtzewXTt7YWCMzUwJukd/wDtjCw+YTGBcfZuJ0jqZ2chxdbFQPW92+45xPeKhoYiaWnllSwtoS2satxc/wBSgcb7b4k19AplDVyMBM6zxrFMSVK2uSdI5vuLdTvgOzfttl+SxUmjLCTPrcaDYpZzchiSRdl44tjrjpRiJLVlILKyWRZ71ckSUttPfFz3e52XUN7kbabLY9Ttgdr+0WW9nA600clZWAFWBuVW4W7NZrWNhc87DnGe1/a6tz3NZ46gWoX3khJv3gVgdz9BxbF5BkarFPJmEUDyEXRIiRGoO/Hl6cdMbKe0lzJ8Hs1Tm/aauiy6SJ0p2Ch3hcMoa9tTEDe1+htxfzxoOZ08WSZDDlmXzRxTLEWWWpN2YAXcgC9zYGwB3ta4FyK/9OMtEgkzFZCTADCqG6i1gb2UgdbW42viL2rqVaqWAOyxSz9zIqIFCBNOym5JBJvY24HPONh1b8hLjkuuywkWKor6ka5apu9cSG1hbwjfkWsbjofTAFmeYJUVtRWVER7yomZx4WAjjgAKtHcD5mLjqOvO+D2okgTsa1XSroE9MHjBSxUvuL2a2xYbemMsqIzHlrmGRwsFBTxkOb7y2dyPdmb74fsWXCog9qO7ioskhBs60XeydTqeR23/AI6fvgdmidlVrHfpbj6YIu27mXtFpI0xxU8EYA8liXjy5vgbKl5CwsLbHGB4O1kKgqV0WAF/P640f9JKalMVfJIqS1ZKogtdkXkm3qdvPbGbMVRioBuODjUf0ckWnSadkB1y6CRzYDj05xPW+JTT+RqcdIZKemgQ6ViZX32sAwNrfjFyrPpIEUZiPTqP49fvhtYRUQgxsUkU+Fv7H0xG0h5pAbxzIbMUbY//AHtjzrOyiO1JMWJHcW9QR+L7YWJ3cVB3FZIB0Gm9vzhYODD/2Q=="
+        },
+        "viewpoint": {
+          "camera": {
+            "position": {
+              "spatialReference": {
+                "latestWkid": 3857,
+                "wkid": 102100
+              },
+              "x": -13147302.168563105,
+              "y": 4032525.251810328,
+              "z": 335.02886613085866
+            },
+            "heading": 49.272918869182234,
+            "tilt": 78.19270713385058
+          }
+        },
+        "baseMap": {
+          "baseMapLayers": [
+            {
+              "id": "VectorTile_1126",
+              "opacity": 1,
+              "title": "Navigation (Dark)",
+              "visibility": true,
+              "layerType": "VectorTileLayer",
+              "styleUrl": "https://cdn.arcgis.com/sharing/rest/content/items/7cbedf5409eb42a4b7811f4f75343f97/resources/styles/root.json"
+            }
+          ],
+          "id": "18c7e90103f-basemap-32",
+          "title": "Navigation (Dark)"
+        },
+        "ground": {
+          "transparency": 0
+        },
+        "visibleLayers": [
+          {
+            "id": "18c87b69775-layer-96"
+          },
+          {
+            "id": "18c7e90c137-layer-105"
+          },
+          {
+            "id": "18c7da674e9-layer-87"
+          },
+          {
+            "id": "18c7da9c0a7-layer-88"
+          },
+          {
+            "id": "globalElevation"
+          }
+        ],
+        "environment": {
+          "lighting": {
+            "type": "sun",
+            "datetime": 1678915801000,
+            "directShadows": true,
+            "displayUTCOffset": -8
+          },
+          "weather": {
+            "type": "cloudy",
+            "cloudCover": 0.5
+          }
+        }
+      },
+      {
+        "id": "18c7e2821be-slide-2",
+        "title": {
+          "text": "Austin Market"
+        },
+        "thumbnail": {
+          "url": "data:image/jpeg;base64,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"
+        },
+        "viewpoint": {
+          "camera": {
+            "position": {
+              "spatialReference": {
+                "latestWkid": 3857,
+                "wkid": 102100
+              },
+              "x": -10882306.241907656,
+              "y": 3525788.707578978,
+              "z": 716.2920862194151
+            },
+            "heading": 326.8435755555174,
+            "tilt": 77.85938224148511
+          }
+        },
+        "baseMap": {
+          "baseMapLayers": [
+            {
+              "id": "187e8fee2e2-layer-0",
+              "title": "Navigation Dark",
+              "itemId": "451a1777ab3f4bf095fae24a117439d9",
+              "layerType": "VectorTileLayer",
+              "styleUrl": "https://www.arcgis.com/sharing/rest/content/items/451a1777ab3f4bf095fae24a117439d9/resources/styles/root.json"
+            },
+            {
+              "id": "18cf51f5c07-layer-99",
+              "title": "Places and Labels",
+              "url": "https://basemaps3d.arcgis.com/arcgis/rest/services/OpenStreetMap3D_LightLabels_v1/SceneServer/layers/0",
+              "itemId": "f364b70b012a4da5a4b5921e193eac4a",
+              "layerType": "ArcGISSceneServiceLayer",
+              "layerDefinition": {
+                "polygonFilter": null
+              }
+            },
+            {
+              "id": "18cf51f5c08-layer-100",
+              "title": "Buildings",
+              "url": "https://basemaps3d.arcgis.com/arcgis/rest/services/OpenStreetMap3D_Buildings_v1/SceneServer/layers/0",
+              "itemId": "ca0470dbbddb4db28bad74ed39949e25",
+              "layerType": "ArcGISSceneServiceLayer",
+              "layerDefinition": {
+                "polygonFilter": null,
+                "elevationInfo": {
+                  "mode": "relativeToGround"
+                },
+                "drawingInfo": {
+                  "renderer": {
+                    "authoringInfo": {},
+                    "type": "simple",
+                    "symbol": {
+                      "type": "MeshSymbol3D",
+                      "symbolLayers": [
+                        {
+                          "type": "Fill",
+                          "material": {
+                            "color": [
+                              55,
+                              59,
+                              62
+                            ],
+                            "colorMixMode": "replace"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "showLabels": false
+            }
+          ],
+          "id": "187e8feecb4-basemap-36",
+          "title": "Navigation (Dark)"
+        },
+        "ground": {
+          "transparency": 0
+        },
+        "visibleLayers": [
+          {
+            "id": "18c7e90c137-layer-105"
+          },
+          {
+            "id": "18c7da674e9-layer-87"
+          },
+          {
+            "id": "18c7da9c0a7-layer-88"
+          },
+          {
+            "id": "globalElevation"
+          }
+        ],
+        "environment": {
+          "lighting": {
+            "type": "sun",
+            "datetime": 1678905062000,
+            "displayUTCOffset": -7
+          },
+          "weather": {
+            "type": "rainy",
+            "cloudCover": 0.72,
+            "precipitation": 0.65
+          }
+        }
+      },
+      {
+        "id": "18c7e28af6f-slide-3",
+        "title": {
+          "text": "DC Metro"
+        },
+        "thumbnail": {
+          "url": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAA+AHIDASIAAhEBAxEB/8QAHAAAAgIDAQEAAAAAAAAAAAAABQYDBAACBwEI/8QAOhAAAgEDAwMCAwYDBgcAAAAAAQIDBAURABIhBjFBE1EUImEHMnGBkaEV0fAkQlKSscEzk6KywuHi/8QAGAEAAwEBAAAAAAAAAAAAAAAAAAECAwT/xAAjEQACAgEEAgIDAAAAAAAAAAAAAQIREhMhMUEDURTwYeHx/9oADAMBAAIRAxEAPwCCHqKmoqYgS1MsPK+qyF1LfiT51rS3u3TL6VOq+rg7UEALHP1Oc/lrnaoZGLtOic8s7HP48a3hiSdNzVkEbDushOfywOf647aeTMrfoepb5H65kFMqFfl3JiMgj8R3/nrwX2meNt1M/qEEf8TLHjydw4/LsNJtLSyfEgw1sKlRn1F38HPYYXOfyxq3FcaqEHbCApBDN68kat4yfnHf+vOlqVs2Pd9B43qlkfL08647gPk8eTz9dW6S/UMchikSRIz3ZkV2HHI550pz1Upp5ZKeKCMuzFpEMkjEHGVJYlfr788nGmXpdaKtpJJ7rX00BckLEsEKBQMfM3Bz54x4788UvJ+ASvknlvlBJIo2sFXIBxtJz74wP117HfaBcqyk7jg5XJHHf6D8NEYbdYpI4zDdkDRjgKsJBJ7lvl5x4yP0zrb+B2OrjxLXVOwKrboY4VOSM5JCAjsO5/PVWvv8HRTl6htDAZ9U5PI9AYx9Dkcfv/pqmL1bWlX1DLkHOdzY+n97B1j9MW2figuczAclmAYD8wQNLlxoaugaRp12puZFbKYbGeQCeO3H7ae3sW42Nf7SFxD6u/BAxGVJPgZDZGe2dUT1DTuuDFMOQwPq52keMFsY/EaWY4nlaLad+/A2xgO3+XuT3/8AWp6mhmp2RZIpFkJAKvGygZOAST4PvqkovsTyGuK+U0x2CR4/lLHKxgcA55OPAyMcnIHc41vTX+kgkgk+MrfUiJAQvuReSfusD5PY8cnS1cLLLREGWpopQwBBWoVSQfo+D+2oqKgeYPJIabaD8gNQgU57Dvn9hqZyhBbsqMZSGc3e3E5+Oqxnx6jcf9Os0sKajaM0lCDjsYidZrn+RH6/0aaUhuuXRNVS4WppqchgFLU9LUOye5AbhiR4yf5y2ywwRwVAilqqZoo19WSSgmhCEuAMnJGCCwx+g76jp53pKinemkeKTJG9DggYwf2Y/rqehrahDUKZFcybDJ6qq+SoIB+YHwSNVpxFmySW3wI4lN8DoADtSnl3g4IJG5wPPv8AlrSWwVt5EstkulJRUdKRvluUpRmLZx2BHgjHH551Ld75SNaEWtgpqRYVKiSmpgZJnK8BuR5z2/Q6sdEBrlT1ddXVVRabXTCIywUzkfFB9wRHdj8pbcO393Pbcp0tOC6Hk32BZ+ihb2jrQI7ja2GPXMBiQsQCu3OC+Rk5Ax2551YovTtheW3QR0sm3YXi3KcexOdGYLSlXfq6sv8Ae6aGmkcy01PSSPMiFid2TJgg4C9u+fGMaJt05YZ6Z2fqBRAVy0YCCUjyFO7v4HB599UklwS22JPRN2VKa4b0lkmknx8RDUujFQOB3Kkd/Hn8MLFxpYKK6zx0CvBGgUrJNUYxkdt2ByecfQH2Ou8U32ZUpH9pr54ivCCkVFBA7E71bn6DAH10Puv2MWasSolS4XP41kOx5Hj2h8YUkBBx2zjGk1aI8U5SinJU/XJz+jp7Z8JEtXdbjVyqM+rQVhWEDd2+dNxIHcnHt41LU2mOjmpnlS7+hKrMq1jsEkKlSCGUpnG7+saUrJdIaJXoLhC6SIHi+Y7Sr54z7YP+nONNdvuFXHHNFTVUy00seTGkpVHJ9+cfmdVSLs3NBbzPHXUNAFqEIYgNIy8cdy5P6n9NGbnWRVdLEl7opIY5SSBTVBYYz/ejYk547blJzodb5GiovSuFqp/WV2Vi7yEqQeVyrBTjjxqCuMTCOMCKDc21SSxAOO57kjj69tMAmOm6evYz0NFcahH+QSim3LwMHgE4PH+L8dDequn6ugELCgcVDSJ6zmDA2Hk/OpPsO5/fWlOjRuwdkYsqsCrBgc59v9Dzq9QrS1YmSet+FKqQCYmfJ9hj/fGpcExptFWOksjIrPYaRmIBLetMMn3+/rNbLSoFAZoS2OSNxH/brNPFCtiJRdROtyaapeRqcElYI1XjOM5YjPb9/wBNbXu/GerSS11FVTxFAroyrkn/ABA8+/b6d+eFxHCjjxxnU1RNG4QxQemqoqthySxxy3Pvz24H76zyZGQx3S7Q3KKlpqJJSYt00q1ChhKiBmG4rjuqjIx+Bxps60p67p2y9PU9LcJK6guafxaoDDPq1I+aRgwAyuMEdzxz41y6hkMcynhhhuAud2QQVPIOD278A5GunVXWNnr+iYbLdaMVjwLm3SxFPUiBG3axIO1uGU5X2ZckKdXZa4No3nY7jTEU/p8zlwqiTPKDPfH++qrXGOppo2tCyV0rSBMIhwpx3OMnvjx51SrBKJv4N1OaqnnjkNNT7CUBCgYB+8MYKttz2ZSOCCSFwjrqe10cFnoq25fDlkYQ0p9JOMkhVDAeCSTzntxpgGrD1BfOnEqJb1UrV1RUFYKpJSVXPJCkKPc59h+pLqH7Qby1kBtsECtISC1Fjf58EllGPIGfw0HmFfHNbhRwxy3WoJ+Ip6GJQsCkcbnULxnbuHAB75wNDOpLrbmqRQVCulUxyGoHfczY2qNxDlhnPAIzx9NACRRxG+3/APt85hNVI8jyJHvIJBJIXIzyPJGnug6ftdHEqxXW4vMM4PwgVWPOMr6xBHPtnjuNLNLZJLGtPcKusZKstgULRsdob5QGYc55zgKc406VNn6npbVFXTWGVqVgHPoS+q4U452KN2fcYHYfkAXum6O4ChkraWko6oLxU0xAmePkjO1lDD3yufx4OpukobndKatksHqz0zvtkhdY/QzkeJCQ3AGDjz345VLXcFJZqCrlhqkDIQA0cinBGfoDzrWz9VvR3uSOkc0tcJmT1FZVaZjKqgZ4Vs5JIkx93O/GEAA8Wy1xxU0vxy2BZCzFXeuYsMkkDbGxHnVea119LWfEWq3LNBLGG3Q0jzxHv2MqE/Xz+OhvVPUlmv1G0VxMVHdlUMK2jq/Q35GVLRsMngjIPPj5ewH0Uk1NFGKeV1Zdo3o5BYcZ576ADHx9yXh6WmDDg5t8I5/yazVJ+pbqjFRcq7AOOKh/56zQBx4N2Py/hrCykkOSAQTkDPPj99WrZQz3apEFOYVKrxvGOCceAcn5v6xrLxbZ7VdJbdUtE0sZALR5IOQCO4HvrGjKyqVURRESozNksoByv4+P00XoaaohpVanmEtPO6M8Pw8ro5DY/wAOMjLDIIPLAHnkLCM84BHkH6aIWSiFTeKfOx0WRZGjkX5WAIJU49xnWkeC48Dh0zbrvdpXg5qXgqUmqG9N0lcYMbL6rKGHyt25wGz44P3CktVNDUTUEtfa5SAWgr4JXT1SFUATvtKA8feDEd+3A6daOqrLS06xW+2SUJkG90po0Vd2ACcdieAMkZxrlUknUPWPVdPSVFdTIBXssE7hmkgC5yVxjwmcDaCfbJ06KDVLUVcdBPPUGkq4ZI5pKiaORvmSN9rs0oweS3G773HBGke8vYYKZ7vao5lr1kUJmsE0TPnBG3bu+7yBu4412K8/ZrZFjjpKcVFMZ0Ee6J1xKQQd0ilMHn2+o41zL7S/s4k6OsUNe1VSVlO0vpMBAY2RmBIwMkHseSQe3fRYCQl+/iPUdHUXQoKWKYO0bFtpI9yOcEgDuMA/np86u+1WoqPg0pzERDysdG5iRPAOecnx9B+PKc1oEtfGaGClheipI6l1cs6S4j9Qkq24EnyvC/TXRvss+zjp7qfptKm5rUCsV2+eFtqsoJ4YHPPPcY+6PrksBF6i6+q73aTRyVNewcgss1QSnBB9+e3toYnSHULgNH09d2U9mFDIf/HTh1r9n9utXWdosFsqqk/GyKxmqAGaOJtqgcYDMCsh7LwVGfbvVbLW9P2WAUkiVkFvh21T1TN6rqoJLqw4LYU/KQM5HzDHJYHypcLfVW96el6koqun9R0d3liZalYwNoCFyAVxkD6rg4xqzTdUV0cO54opokIy6Arj23ex/lph68+0S49X2s0VVb7dFCsgZJFVjKv0BJOM45x7aRJ6SWGpeNSiyITGSDnJB58ds/tosYwnq4E5/hy/87/51mln4Zj3SH99ZosVH//Z"
+        },
+        "viewpoint": {
+          "camera": {
+            "position": {
+              "spatialReference": {
+                "latestWkid": 3857,
+                "wkid": 102100
+              },
+              "x": -8578152.394097773,
+              "y": 4700790.5221063355,
+              "z": 227.06663658097386
+            },
+            "heading": 7.7241419934738795,
+            "tilt": 75.31645811135466
+          }
+        },
+        "baseMap": {
+          "baseMapLayers": [
+            {
+              "id": "187e8fee2e2-layer-0",
+              "title": "Navigation Dark",
+              "itemId": "451a1777ab3f4bf095fae24a117439d9",
+              "layerType": "VectorTileLayer",
+              "styleUrl": "https://www.arcgis.com/sharing/rest/content/items/451a1777ab3f4bf095fae24a117439d9/resources/styles/root.json"
+            },
+            {
+              "id": "18cf546d9e9-layer-101",
+              "title": "Places and Labels",
+              "url": "https://basemaps3d.arcgis.com/arcgis/rest/services/OpenStreetMap3D_LightLabels_v1/SceneServer/layers/0",
+              "itemId": "f364b70b012a4da5a4b5921e193eac4a",
+              "layerType": "ArcGISSceneServiceLayer",
+              "layerDefinition": {
+                "polygonFilter": null
+              }
+            },
+            {
+              "id": "18cf546d9ea-layer-102",
+              "title": "Buildings",
+              "url": "https://basemaps3d.arcgis.com/arcgis/rest/services/OpenStreetMap3D_Buildings_v1/SceneServer/layers/0",
+              "itemId": "ca0470dbbddb4db28bad74ed39949e25",
+              "layerType": "ArcGISSceneServiceLayer",
+              "layerDefinition": {
+                "polygonFilter": null,
+                "elevationInfo": {
+                  "mode": "relativeToGround"
+                },
+                "drawingInfo": {
+                  "renderer": {
+                    "authoringInfo": {},
+                    "type": "simple",
+                    "symbol": {
+                      "type": "MeshSymbol3D",
+                      "symbolLayers": [
+                        {
+                          "type": "Fill",
+                          "material": {
+                            "color": [
+                              55,
+                              59,
+                              62
+                            ],
+                            "colorMixMode": "replace"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "showLabels": false
+            }
+          ],
+          "id": "187e8feecb4-basemap-36",
+          "title": "Navigation (Dark)"
+        },
+        "ground": {
+          "transparency": 0
+        },
+        "visibleLayers": [
+          {
+            "id": "18c7e90c137-layer-105"
+          },
+          {
+            "id": "18c7da674e9-layer-87"
+          },
+          {
+            "id": "18c7da9c0a7-layer-88"
+          },
+          {
+            "id": "18cf54278fd-layer-98"
+          },
+          {
+            "id": "globalElevation"
+          }
+        ],
+        "environment": {
+          "lighting": {
+            "type": "sun",
+            "datetime": 1678900094000,
+            "displayUTCOffset": -5
+          },
+          "weather": {
+            "type": "snowy",
+            "cloudCover": 0.82,
+            "precipitation": 0.72,
+            "snowCover": "disabled"
+          }
+        }
+      }
+    ]
+  },
+  "spatialReference": {
+    "latestWkid": 3857,
+    "wkid": 102100
+  },
+  "timeZone": "system",
+  "viewingMode": "global",
+  "initialState": {
+    "environment": {
+      "lighting": {
+        "type": "sun",
+        "datetime": 1678905148000,
+        "displayUTCOffset": -7
+      },
+      "atmosphereEnabled": true,
+      "starsEnabled": true,
+      "weather": {
+        "type": "sunny",
+        "cloudCover": 0.5
+      }
+    },
+    "viewpoint": {
+      "camera": {
+        "position": {
+          "spatialReference": {
+            "latestWkid": 3857,
+            "wkid": 102100
+          },
+          "x": -10882306.241907658,
+          "y": 3525788.707578978,
+          "z": 716.2920862203464
+        },
+        "heading": 326.8435755555175,
+        "tilt": 77.85938224149336
+      }
+    }
+  }
+}
